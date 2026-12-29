@@ -1,0 +1,361 @@
+{
+ "_comment": "Every person and company here is made up. Shapes follow the public Apify actor docs.",
+ "now": "2026-06-30T12:00:00+00:00",
+ "harvestapi~linkedin-company-posts": [
+  {
+   "_source": "https://www.linkedin.com/company/rival-automation-example/",
+   "type": "post",
+   "id": "7400000000000000001",
+   "linkedinUrl": "https://www.linkedin.com/posts/example-activity-7400000000000000001-abcd",
+   "content": "We cut SDR admin by 40% with automated outbound. Here is the playbook.",
+   "postedAt": {
+    "timestamp": 1782291600000
+   },
+   "engagement": {
+    "comments": 14,
+    "likes": 60
+   }
+  },
+  {
+   "_source": "https://www.linkedin.com/company/rival-automation-example/",
+   "type": "post",
+   "id": "7400000000000000002",
+   "linkedinUrl": "https://www.linkedin.com/posts/example-activity-7400000000000000002-abcd",
+   "content": "Meet the team at our summer offsite!",
+   "postedAt": {
+    "timestamp": 1781946000000
+   },
+   "engagement": {
+    "comments": 3,
+    "likes": 90
+   }
+  },
+  {
+   "_source": "https://www.linkedin.com/in/casey-creator-example/",
+   "type": "post",
+   "id": "7400000000000000003",
+   "linkedinUrl": "https://www.linkedin.com/posts/example-activity-7400000000000000003-abcd",
+   "content": "Your first RevOps hire should not be a tools person.",
+   "postedAt": {
+    "timestamp": 1782550800000
+   },
+   "engagement": {
+    "comments": 22,
+    "likes": 140
+   }
+  }
+ ],
+ "harvestapi~linkedin-post-comments": [
+  {
+   "type": "comment",
+   "postId": "7400000000000000001",
+   "createdAt": "2026-06-28T10:00:00Z",
+   "commentary": "How do you handle pricing for smaller teams? We are looking for something like this.",
+   "actor": {
+    "id": "ACoAADEMO0001",
+    "name": "Priya Example",
+    "linkedinUrl": "https://www.linkedin.com/in/priya-example-example",
+    "headline": "Head of Revenue Operations at Northwind Demo",
+    "location": {
+     "parsed": {
+      "country": "United States"
+     }
+    },
+    "currentPosition": [
+     {
+      "companyName": "Northwind Demo",
+      "companyLinkedinUrl": "https://www.linkedin.com/company/northwind-demo/",
+      "position": "Head of Revenue Operations"
+     }
+    ]
+   }
+  },
+  {
+   "type": "comment",
+   "postId": "7400000000000000003",
+   "createdAt": "2026-06-28T15:00:00Z",
+   "commentary": "Agree, we hired for process first and tools second.",
+   "actor": {
+    "id": "ACoAADEMO0001",
+    "name": "Priya Example",
+    "linkedinUrl": "https://www.linkedin.com/in/priya-example-example",
+    "headline": "Head of Revenue Operations at Northwind Demo",
+    "location": {
+     "parsed": {
+      "country": "United States"
+     }
+    },
+    "currentPosition": [
+     {
+      "companyName": "Northwind Demo",
+      "companyLinkedinUrl": "https://www.linkedin.com/company/northwind-demo/",
+      "position": "Head of Revenue Operations"
+     }
+    ]
+   }
+  },
+  {
+   "type": "comment",
+   "postId": "7400000000000000001",
+   "createdAt": "2026-06-25T10:00:00Z",
+   "commentary": "Congrats!",
+   "actor": {
+    "id": "ACoAADEMO0002",
+    "name": "Marco Sample",
+    "linkedinUrl": "https://www.linkedin.com/in/marco-sample-example",
+    "headline": "VP Sales at Contoso Demo",
+    "location": {
+     "parsed": {
+      "country": "United Kingdom"
+     }
+    },
+    "currentPosition": [
+     {
+      "companyName": "Contoso Demo",
+      "companyLinkedinUrl": "https://www.linkedin.com/company/contoso-demo/",
+      "position": "VP Sales"
+     }
+    ]
+   }
+  },
+  {
+   "type": "comment",
+   "postId": "7400000000000000003",
+   "createdAt": "2026-06-29T08:00:00Z",
+   "commentary": "We are struggling with exactly this at the moment.",
+   "actor": {
+    "id": "ACoAADEMO0003",
+    "name": "Lena Placeholder",
+    "linkedinUrl": "https://www.linkedin.com/in/lena-placeholder-example",
+    "headline": "Growth Lead at Fabrikam Demo",
+    "location": {
+     "parsed": {
+      "country": "Canada"
+     }
+    },
+    "currentPosition": [
+     {
+      "companyName": "Fabrikam Demo",
+      "companyLinkedinUrl": "https://www.linkedin.com/company/fabrikam-demo/",
+      "position": "Growth Lead"
+     }
+    ]
+   }
+  },
+  {
+   "type": "comment",
+   "postId": "7400000000000000003",
+   "createdAt": "2026-06-28T08:00:00Z",
+   "commentary": "Great way to frame the first hire.",
+   "actor": {
+    "id": "ACoAADEMO0004",
+    "name": "Omar Testcase",
+    "linkedinUrl": "https://www.linkedin.com/in/omar-testcase-example",
+    "headline": "Sales Operations Manager at Tailspin Demo",
+    "location": {
+     "parsed": {
+      "country": "United States"
+     }
+    },
+    "currentPosition": [
+     {
+      "companyName": "Tailspin Demo",
+      "companyLinkedinUrl": "https://www.linkedin.com/company/tailspin-demo/",
+      "position": "Sales Operations Manager"
+     }
+    ]
+   }
+  },
+  {
+   "type": "comment",
+   "postId": "7400000000000000001",
+   "createdAt": "2026-06-24T11:00:00Z",
+   "commentary": "So proud of this launch!",
+   "actor": {
+    "id": "ACoAADEMO0005",
+    "name": "Rita Rival",
+    "linkedinUrl": "https://www.linkedin.com/in/rita-rival-example",
+    "headline": "Head of Growth at Rival Automation",
+    "location": {
+     "parsed": {
+      "country": "United States"
+     }
+    },
+    "currentPosition": [
+     {
+      "companyName": "Rival Automation",
+      "companyLinkedinUrl": "https://www.linkedin.com/company/rival-automation-example/",
+      "position": "Head of Growth"
+     }
+    ]
+   }
+  },
+  {
+   "type": "comment",
+   "postId": "7400000000000000001",
+   "createdAt": "2026-06-24T12:00:00Z",
+   "commentary": "Nice engineering write-up.",
+   "actor": {
+    "id": "ACoAADEMO0006",
+    "name": "Devon Fixture",
+    "linkedinUrl": "https://www.linkedin.com/in/devon-fixture-example",
+    "headline": "Senior Software Engineer at Northwind Demo",
+    "location": {
+     "parsed": {
+      "country": "United States"
+     }
+    },
+    "currentPosition": [
+     {
+      "companyName": "Northwind Demo",
+      "companyLinkedinUrl": "https://www.linkedin.com/company/northwind-demo/",
+      "position": "Senior Software Engineer"
+     }
+    ]
+   }
+  },
+  {
+   "type": "comment",
+   "postId": "7400000000000000003",
+   "createdAt": "2026-06-28T09:00:00Z",
+   "commentary": "This matches what we see too.",
+   "actor": {
+    "id": "ACoAADEMO0007",
+    "name": "Faye Faraway",
+    "linkedinUrl": "https://www.linkedin.com/in/faye-faraway-example",
+    "headline": "Head of Growth at Wingtip Demo",
+    "location": {
+     "parsed": {
+      "country": "Australia"
+     }
+    },
+    "currentPosition": [
+     {
+      "companyName": "Wingtip Demo",
+      "companyLinkedinUrl": "https://www.linkedin.com/company/wingtip-demo/",
+      "position": "Head of Growth"
+     }
+    ]
+   }
+  },
+  {
+   "type": "comment",
+   "postId": "7400000000000000003",
+   "createdAt": "2026-06-28T09:30:00Z",
+   "commentary": "Wish I had read this a year ago.",
+   "actor": {
+    "id": "ACoAADEMO0008",
+    "name": "Fred Founder",
+    "linkedinUrl": "https://www.linkedin.com/in/fred-founder-example",
+    "headline": "Founder at Adatum Demo",
+    "location": {
+     "parsed": {
+      "country": "United States"
+     }
+    },
+    "currentPosition": [
+     {
+      "companyName": "Adatum Demo",
+      "companyLinkedinUrl": "https://www.linkedin.com/company/adatum-demo/",
+      "position": "Founder"
+     }
+    ]
+   }
+  },
+  {
+   "type": "comment",
+   "postId": "7400000000000000001",
+   "createdAt": "2026-06-24T13:00:00Z",
+   "commentary": "Thanks for reading",
+   "actor": {
+    "id": "999",
+    "name": "Rival Automation",
+    "linkedinUrl": "https://www.linkedin.com/company/rival-automation-example/"
+   }
+  }
+ ],
+ "harvestapi~linkedin-post-reactions": [
+  {
+   "reactionType": "LIKE",
+   "postId": "7400000000000000001",
+   "actor": {
+    "id": "ACoAADEMO0001",
+    "name": "Priya Example",
+    "linkedinUrl": "https://www.linkedin.com/in/ACoAADEMO0001",
+    "headline": "Head of Revenue Operations at Northwind Demo",
+    "location": {
+     "parsed": {
+      "country": "United States"
+     }
+    },
+    "currentPosition": [
+     {
+      "companyName": "Northwind Demo",
+      "companyLinkedinUrl": "https://www.linkedin.com/company/northwind-demo/",
+      "position": "Head of Revenue Operations"
+     }
+    ]
+   }
+  },
+  {
+   "reactionType": "LIKE",
+   "postId": "7400000000000000003",
+   "actor": {
+    "id": "ACoAADEMO0002",
+    "name": "Marco Sample",
+    "linkedinUrl": "https://www.linkedin.com/in/marco-sample-example",
+    "headline": "VP Sales at Contoso Demo",
+    "location": {
+     "parsed": {
+      "country": "United Kingdom"
+     }
+    },
+    "currentPosition": [
+     {
+      "companyName": "Contoso Demo",
+      "companyLinkedinUrl": "https://www.linkedin.com/company/contoso-demo/",
+      "position": "VP Sales"
+     }
+    ]
+   }
+  }
+ ],
+ "harvestapi~linkedin-company": [
+  {
+   "name": "Northwind Demo",
+   "universalName": "northwind-demo",
+   "linkedinUrl": "https://www.linkedin.com/company/northwind-demo/",
+   "employeeCount": 420,
+   "industry": "Software",
+   "website": "https://northwind.example"
+  },
+  {
+   "name": "Contoso Demo",
+   "universalName": "contoso-demo",
+   "linkedinUrl": "https://www.linkedin.com/company/contoso-demo/",
+   "employeeCount": 1800,
+   "industries": [
+    {
+     "name": "Financial Services"
+    }
+   ],
+   "website": "https://contoso.example"
+  },
+  {
+   "name": "Fabrikam Demo",
+   "universalName": "fabrikam-demo",
+   "linkedinUrl": "https://www.linkedin.com/company/fabrikam-demo/",
+   "employeeCount": 95,
+   "industry": "Retail",
+   "website": "https://fabrikam.example"
+  },
+  {
+   "name": "Adatum Demo",
+   "universalName": "adatum-demo",
+   "linkedinUrl": "https://www.linkedin.com/company/adatum-demo/",
+   "employeeCount": 60,
+   "industry": "Software",
+   "website": "https://adatum.example"
+  }
+ ]
+}

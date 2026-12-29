@@ -1,0 +1,6 @@
+name,linkedin_url,work_email,job_title,company,company_domain,industry,employees,country,technologies,funding_stage
+Nadia Demo,https://www.linkedin.com/in/nadia-demo-example,nadia@tailspin.example,Head of Growth,Tailspin Demo,tailspin.example,Software,320,United States,HubSpot; Segment,Series B
+Jonas Sample,https://www.linkedin.com/in/jonas-sample-example,,VP Sales,Adatum Demo,adatum.example,Retail,900,Canada,Pipedrive,Seed
+Tiny Paul,https://www.linkedin.com/in/tiny-paul-example,paul@tiny.example,VP Sales,Tiny Demo,tiny.example,Software,8,United States,,
+Ola Mock,https://www.linkedin.com/in/ola-mock-example,ola@mockworks.example,Marketing Coordinator and RevOps,Mockworks,mockworks.example,Retail,75,United Kingdom,Excel,Bootstrapped
+Uma Founder,https://www.linkedin.com/in/uma-founder-example,uma@umaco.example,Founder,Umaco Demo,umaco.example,Software,60,United States,,

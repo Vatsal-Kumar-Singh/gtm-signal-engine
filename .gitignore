@@ -1,0 +1,22 @@
+# secrets
+.env
+
+# real people: never commit captured leads or private profiles
+data/
+out/
+profiles/*.local.yaml
+audit/*.jsonl
+
+# caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.gemini_cache.json
+.openrouter_cache.json
+.model_pool_cache.json
+
+# os
+Thumbs.db
+.DS_Store

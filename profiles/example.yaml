@@ -1,0 +1,200 @@
+# Example targeting profile. Copy it, edit it, and pass it with --profile.
+# Private profiles: name them profiles/*.local.yaml (gitignored).
+# Every company and URL here is made up.
+name: example
+
+seller:
+  company: Example Automation
+  offer: managed sales-automation and GTM engineering services
+  buyer: RevOps, sales and growth leaders at mid-size B2B companies
+
+icp:
+  min_employees: 50
+  max_employees: 5000          # null = no upper limit
+  countries: [United States, Canada, United Kingdom]   # [] = anywhere
+
+  industry:
+    prime:                     # -> priority 1; anything else -> priority 2
+      - Software
+      - Computer Software
+      - Technology, Information and Internet
+      - IT Services and IT Consulting
+      - Financial Services
+      - Marketing Services
+      - Advertising Services
+    review:                    # would-be matches a human should confirm
+      - Government Administration
+      - Non-profit Organizations
+      - Higher Education
+    exclude:                   # always out
+      - Staffing and Recruiting
+
+  accounts:
+    strategic: []              # always priority 1: a name, or {name, linkedin: <company-slug>}
+    deprioritize: []           # always priority 2
+    exclude: []                # always out
+
+  persona:
+    strong_keywords:           # one of these in the title or headline is a match
+      - revops
+      - revenue operations
+      - sales operations
+      - gtm
+      - go-to-market
+      - growth
+      - demand generation
+      - head of sales
+      - vp sales
+      - vp of sales
+      - chief revenue officer
+      - cro
+    weak_keywords:             # suggestive only: the LLM judge or a human decides
+      - sales
+      - marketing
+      - operations
+      - founder
+    exclude_contexts:          # keyword -> phrases that cancel it
+      growth: [personal growth, growth mindset, growth equity]
+      cro: [contract research, conversion rate]
+      operations: [warehouse operations, clinical operations]
+    never_titles:              # vetoes, unless the title itself has a strong keyword
+      - student
+      - intern
+      - recruiter
+      - software engineer
+      - account executive
+      - sales development representative
+    judge_notes:               # extra guidance for the LLM judge
+      - Someone who SELLS sales tools or agency services to others is a peer, not a buyer.
+      - Founders count only when the company is small enough that they own sales themselves.
+
+# Whose LinkedIn posts to watch. role: competitor also excludes that company's own staff.
+# topic: a short phrase used later when drafting messages.
+sources:
+  - label: Rival Automation
+    url: https://www.linkedin.com/company/rival-automation-example/
+    role: competitor
+    topic: automating outbound without a bigger team
+  - label: Casey Creator
+    url: https://www.linkedin.com/in/casey-creator-example/
+    role: creator
+    topic: RevOps hiring
+
+capture:
+  lookback_days: 30
+  max_posts_per_source: 25
+  min_comments: 10             # skip quiet posts before paying to scrape them
+  topic_keywords: []           # [] = every post; otherwise the post must mention one
+  max_comments_per_post: 100
+  max_reactions_per_post: 50   # 0 = commenters only
+  max_cost_usd: 2.00           # hard ceiling for one capture run
+
+scoring:
+  half_life_days: 14
+  weights: {comment: 1.0, repost: 0.9, reaction: 0.3}
+  buying_phrases: [pricing, how much, demo, looking for, recommend, which tool, "how do you", struggling]
+  fit_share: 0.6               # the rest comes from engagement
+
+# lead_routing
+routing:
+  qualified_at: 65             # 0-100; a fit below this goes to nurture
+  weights: {fit: 60, intent: 25, tech: 10, funding: 5}   # signals we have no data for are left out
+  tech_stack: [HubSpot, Salesforce, Outreach]
+  funding_stages: [Series A, Series B, Series C]
+  source_intent: {paid_ads: 1.0}   # by the label given on the command line: --in paid_ads=file.csv
+  max_enrichment_tries: 3
+  owners:                      # one owner per company, shared out evenly; [] = none
+    - {name: Alex Rep, countries: [United Kingdom]}
+    - {name: Sam Rep}
+
+hubspot:
+  custom_properties: {}        # our field -> your HubSpot property, e.g. {score: gtm_score, why: gtm_reason}
+  new_contact_stage: {qualified: marketingqualifiedlead, nurture: lead}   # set on new contacts only
+
+# linkedin_sequence. Merge fields: {first_name} {name} {title} {company} {topic} {offer} {seller}
+# Give a list of texts to fall back when a field is empty: the first one that can be filled in is used.
+linkedin_sequence:
+  min_score: 60
+  daily_connects: 15
+  weekly_connects: 80
+  daily_messages: 25
+  hours: [9, 17]               # this computer's local time
+  weekdays_only: true
+  seconds_between: 60
+  approval_valid_days: 3       # approved but unsent text goes back to draft after this
+  reply_check_max_age_hours: 24   # no messages unless replies were checked this recently
+  give_up_after_days: 21       # connection request never accepted
+  connect_note: ""             # "" = no note. At most 300 characters
+  messages:                    # after_days counts from the acceptance, then from the previous message
+    - after_days: 1
+      text:
+        - "Hi {first_name}, thanks for connecting. I saw you in the discussion on {topic}. How is {company} handling it at the moment?"
+        - "Hi {first_name}, thanks for connecting. What is taking most of your team's time at {company} at the moment?"
+    - after_days: 4
+      text: "Hi {first_name}, one thing we hear a lot from people in similar roles is that manual list work eats the week. Is that true at {company}?"
+    - after_days: 6
+      text: "Hi {first_name}, in case it is useful: we do {offer}. Happy to share how we would approach it for {company}."
+    - after_days: 8
+      text: "Hi {first_name}, would a 15-minute call be worthwhile, or is this not a priority right now? Either answer is fine."
+    - after_days: 14
+      text: "Hi {first_name}, I will leave it here. If this becomes relevant for {company} later, my inbox is open."
+
+phantombuster:                 # agent ids are in each Phantom's URL. Keep the API key in .env, not here
+  connect_agent: ""            # sends one connection request
+  message_agent: ""            # sends one message
+  connections_agent: ""        # exports your recent connections (schedule it in PhantomBuster)
+  inbox_agent: ""              # exports your LinkedIn inbox (schedule it in PhantomBuster)
+  profile_field: spreadsheetUrl   # these four names depend on the Phantom: check its JSON input and output
+  message_field: message
+  from_me_field: isLastMessageFromMe
+  last_message_field: message
+
+# nurture. Merge fields: {first_name} {name} {title} {company} {topic} {offer} {seller} {booking_link} {meeting_time}
+nurture:
+  half_life_days: 14
+  points: {meeting_booked: 50, interested: 50, form_fill: 40, pricing_visit: 20, email_click: 10, page_visit: 5, email_open: 1}
+  alert_at: 60                 # tell sales once when someone reaches this score
+  not_now_days: 60             # used when a "not now" reply gives no time
+  out_of_office_days: 7
+  min_days_between: 3          # between any two messages to one person, except meeting reminders
+  max_late_days: 14            # do not start a journey this long after the event
+  booking_link: ""             # texts that use {booking_link} are skipped while this is empty
+  email_footer: "Not useful? Reply \"stop\" and I will not write again."
+  hubspot_status_property: ""  # your own HubSpot property for the status; "" = do not write it
+  journeys:                    # started by the event with the same name; any reply ends it
+    form_fill:
+      - after_days: 0
+        subject: "Your request to {seller}"
+        text:
+          - "Hi {first_name},\n\nThanks for getting in touch. You can pick a time here: {booking_link}\n\nOr reply with what you are trying to solve at {company}."
+          - "Hi {first_name},\n\nThanks for getting in touch. What are you trying to solve? A line or two is enough for a useful answer."
+      - after_days: 4
+        subject: "Re: your request to {seller}"
+        text: "Hi {first_name},\n\nDid you still want to talk about this? If the timing is wrong, just say so."
+    lead:                      # people imported with --kind lead
+      - after_days: 0
+        subject: ["{topic}", "Question about {company}"]
+        text:
+          - "Hi {first_name},\n\nMany teams we talk to are working on {topic}. Is that on your list at {company} this quarter?"
+          - "Hi {first_name},\n\nWhat is the biggest thing on your list at {company} this quarter?"
+      - after_days: 14
+        subject: "One question about {company}"
+        text: "Hi {first_name},\n\nWe do {offer}. Would a short outline of how that could work at {company} be useful?"
+    interested:
+      - after_days: 0
+        subject: "Next step"
+        text:
+          - "Hi {first_name},\n\nGreat. You can pick a time here: {booking_link}"
+          - "Hi {first_name},\n\nGreat. Which days suit you for a short call?"
+    not_now:                   # starts when the wait is over
+      - after_days: 0
+        subject: "Is this a better time?"
+        text: "Hi {first_name},\n\nYou asked me to come back to you around now. Is this worth a conversation yet?"
+    meeting_no_show:
+      - after_days: 0
+        subject: "Sorry we missed each other"
+        text: "Hi {first_name},\n\nSorry we missed each other. Would another time suit you better?"
+    meeting_booked:
+      - before_hours: 26
+        subject: "Our call on {meeting_time}"
+        text: "Hi {first_name},\n\nLooking forward to our call on {meeting_time}. Is there anything specific you want to cover?"

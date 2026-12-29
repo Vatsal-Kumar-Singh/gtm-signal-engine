@@ -1,0 +1,10 @@
+name,email,company,topic,kind,at,meeting_at,text
+Priya Example,priya@northwind.example,Northwind Demo,,reply,2026-01-11T15:00+00:00,,"Sounds useful, tell me more. What does it cost?"
+Marco Sample,marco@fabrikam.example,Fabrikam Demo,,reply,2026-01-11T16:00+00:00,,"Not right now, check back in 2 months."
+Lena Placeholder,lena@adatum.example,Adatum Demo,,reply,2026-01-11T17:00+00:00,,"Please remove me from your list."
+Omar Testcase,omar@tailspin.example,Tailspin Demo,,reply,2026-01-11T18:00+00:00,,"Interested, but not now. Who gave you my name?"
+Nadia Demo,nadia@contoso.example,Contoso Demo,,form_fill,2026-01-12T08:00+00:00,,
+Nadia Demo,nadia@contoso.example,Contoso Demo,,pricing_visit,2026-01-12T08:05+00:00,,
+Nadia Demo,nadia@contoso.example,Contoso Demo,,email_click,2026-01-12T08:10+00:00,,
+Rita Fixture,rita@fourthcoffee.example,Fourth Coffee Demo,,meeting_booked,2026-01-09T10:00+00:00,2026-01-13T10:00+00:00,
+Ola Mock,ola@mockworks.example,Mockworks,lead scoring,lead,2026-01-12T07:00+00:00,,

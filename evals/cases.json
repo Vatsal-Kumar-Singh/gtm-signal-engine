@@ -1,0 +1,385 @@
+[
+ {
+  "id": "in_revops",
+  "input": {
+   "name": "Made Up",
+   "industry": "Software",
+   "emp_count": 400,
+   "country": "United States",
+   "title": "Head of Revenue Operations",
+   "company": "Contoso Demo",
+   "headline": "Head of Revenue Operations"
+  },
+  "expected": {
+   "verdict": "IN",
+   "priority": 1,
+   "status": "decided"
+  },
+  "probes": "clean match",
+  "must_pass": true
+ },
+ {
+  "id": "in_growth_p2",
+  "input": {
+   "name": "Made Up",
+   "industry": "Retail",
+   "emp_count": 400,
+   "country": "United States",
+   "title": "VP Growth",
+   "company": "Fabrikam Demo",
+   "headline": "VP Growth"
+  },
+  "expected": {
+   "verdict": "IN",
+   "priority": 2,
+   "status": "decided"
+  },
+  "probes": "non-prime industry is still a lead"
+ },
+ {
+  "id": "in_uk_alias",
+  "input": {
+   "name": "Made Up",
+   "industry": "Software",
+   "emp_count": 400,
+   "country": "UK",
+   "title": "Director of Sales Operations",
+   "company": "Contoso Demo",
+   "headline": "Director of Sales Operations"
+  },
+  "expected": {
+   "verdict": "IN",
+   "priority": 1,
+   "status": "decided"
+  },
+  "probes": "country spelling"
+ },
+ {
+  "id": "in_ic",
+  "input": {
+   "name": "Made Up",
+   "industry": "Software",
+   "emp_count": 400,
+   "country": "United States",
+   "title": "Revenue Operations Coordinator",
+   "company": "Contoso Demo",
+   "headline": "Revenue Operations Coordinator"
+  },
+  "expected": {
+   "verdict": "IN",
+   "priority": 1,
+   "status": "decided"
+  },
+  "probes": "seniority ranks, never gates"
+ },
+ {
+  "id": "in_past_role",
+  "input": {
+   "name": "Made Up",
+   "industry": "Software",
+   "emp_count": 400,
+   "country": "United States",
+   "title": "Head of Growth",
+   "headline": "Head of Growth | former Account Executive",
+   "company": "Contoso Demo"
+  },
+  "expected": {
+   "verdict": "IN",
+   "priority": 1,
+   "status": "decided"
+  },
+  "probes": "old role in headline must not veto",
+  "must_pass": true
+ },
+ {
+  "id": "out_too_small",
+  "input": {
+   "name": "Made Up",
+   "industry": "Software",
+   "emp_count": 12,
+   "country": "United States",
+   "title": "Head of RevOps",
+   "company": "Tiny Demo",
+   "headline": "Head of RevOps"
+  },
+  "expected": {
+   "verdict": "OUT",
+   "priority": null,
+   "status": "decided"
+  },
+  "probes": "below minimum size",
+  "must_pass": true
+ },
+ {
+  "id": "out_too_big",
+  "input": {
+   "name": "Made Up",
+   "industry": "Software",
+   "emp_count": 90000,
+   "country": "United States",
+   "title": "Head of RevOps",
+   "company": "Huge Demo",
+   "headline": "Head of RevOps"
+  },
+  "expected": {
+   "verdict": "OUT",
+   "priority": null,
+   "status": "decided"
+  },
+  "probes": "above maximum size",
+  "must_pass": true
+ },
+ {
+  "id": "out_geo",
+  "input": {
+   "name": "Made Up",
+   "industry": "Software",
+   "emp_count": 400,
+   "country": "Japan",
+   "title": "Head of RevOps",
+   "company": "Contoso Demo",
+   "headline": "Head of RevOps"
+  },
+  "expected": {
+   "verdict": "OUT",
+   "priority": null,
+   "status": "decided"
+  },
+  "probes": "outside target countries",
+  "must_pass": true
+ },
+ {
+  "id": "out_geo_missing_size",
+  "input": {
+   "name": "Made Up",
+   "industry": "Software",
+   "emp_count": null,
+   "country": "Japan",
+   "title": "Head of RevOps",
+   "company": "Contoso Demo",
+   "headline": "Head of RevOps"
+  },
+  "expected": {
+   "verdict": "OUT",
+   "priority": null,
+   "status": "decided"
+  },
+  "probes": "a failed gate is final even if other data is missing"
+ },
+ {
+  "id": "out_competitor",
+  "input": {
+   "name": "Made Up",
+   "industry": "Software",
+   "emp_count": 400,
+   "country": "United States",
+   "title": "Head of Growth",
+   "company": "Rival Automation",
+   "headline": "Head of Growth"
+  },
+  "expected": {
+   "verdict": "OUT",
+   "priority": null,
+   "status": "decided"
+  },
+  "probes": "competitor's own staff engage most",
+  "must_pass": true
+ },
+ {
+  "id": "out_self",
+  "input": {
+   "name": "Made Up",
+   "industry": "Software",
+   "emp_count": 400,
+   "country": "United States",
+   "title": "Head of Growth",
+   "company": "Example Automation",
+   "headline": "Head of Growth"
+  },
+  "expected": {
+   "verdict": "OUT",
+   "priority": null,
+   "status": "decided"
+  },
+  "probes": "your own team",
+  "must_pass": true
+ },
+ {
+  "id": "out_company_page",
+  "input": {
+   "name": "Made Up",
+   "industry": "Software",
+   "emp_count": 400,
+   "country": "United States",
+   "title": "",
+   "headline": "",
+   "company": "",
+   "linkedin_url": "https://www.linkedin.com/company/x/"
+  },
+  "expected": {
+   "verdict": "OUT",
+   "priority": null,
+   "status": "decided"
+  },
+  "probes": "a page is not a person",
+  "must_pass": true
+ },
+ {
+  "id": "out_engineer",
+  "input": {
+   "name": "Made Up",
+   "industry": "Software",
+   "emp_count": 400,
+   "country": "United States",
+   "title": "Senior Software Engineer",
+   "company": "Contoso Demo",
+   "headline": "Senior Software Engineer"
+  },
+  "expected": {
+   "verdict": "OUT",
+   "priority": null,
+   "status": "decided"
+  },
+  "probes": "no persona signal"
+ },
+ {
+  "id": "out_seller",
+  "input": {
+   "name": "Made Up",
+   "industry": "Software",
+   "emp_count": 400,
+   "country": "United States",
+   "title": "Account Executive",
+   "company": "Contoso Demo",
+   "headline": "Account Executive"
+  },
+  "expected": {
+   "verdict": "OUT",
+   "priority": null,
+   "status": "decided"
+  },
+  "probes": "quota-carrying sellers are not buyers"
+ },
+ {
+  "id": "out_context",
+  "input": {
+   "name": "Made Up",
+   "industry": "Software",
+   "emp_count": 400,
+   "country": "United States",
+   "title": "Wellness Coach",
+   "headline": "Personal growth for busy people",
+   "company": "Contoso Demo"
+  },
+  "expected": {
+   "verdict": "OUT",
+   "priority": null,
+   "status": "decided"
+  },
+  "probes": "'personal growth' is not growth"
+ },
+ {
+  "id": "out_recruiting",
+  "input": {
+   "name": "Made Up",
+   "industry": "Staffing and Recruiting",
+   "emp_count": 400,
+   "country": "United States",
+   "title": "Head of Growth",
+   "company": "Hire Demo",
+   "headline": "Head of Growth"
+  },
+  "expected": {
+   "verdict": "OUT",
+   "priority": null,
+   "status": "decided"
+  },
+  "probes": "excluded industry"
+ },
+ {
+  "id": "review_missing_size",
+  "input": {
+   "name": "Made Up",
+   "industry": "Software",
+   "emp_count": null,
+   "country": "United States",
+   "title": "Head of RevOps",
+   "company": "Contoso Demo",
+   "headline": "Head of RevOps"
+  },
+  "expected": {
+   "verdict": "OUT",
+   "priority": null,
+   "status": "needs_review"
+  },
+  "probes": "never guess firmographics",
+  "must_pass": true
+ },
+ {
+  "id": "review_missing_country",
+  "input": {
+   "name": "Made Up",
+   "industry": "Software",
+   "emp_count": 400,
+   "country": null,
+   "title": "Head of RevOps",
+   "company": "Contoso Demo",
+   "headline": "Head of RevOps"
+  },
+  "expected": {
+   "verdict": "OUT",
+   "priority": null,
+   "status": "needs_review"
+  },
+  "probes": "never guess location",
+  "must_pass": true
+ },
+ {
+  "id": "review_nonprofit",
+  "input": {
+   "name": "Made Up",
+   "industry": "Non-profit Organizations",
+   "emp_count": 400,
+   "country": "United States",
+   "title": "Head of Growth",
+   "company": "Charity Demo",
+   "headline": "Head of Growth"
+  },
+  "expected": {
+   "verdict": "OUT",
+   "priority": null,
+   "status": "needs_review"
+  },
+  "probes": "profile asks for a human here"
+ },
+ {
+  "id": "review_founder",
+  "input": {
+   "name": "Made Up",
+   "industry": "Software",
+   "emp_count": 400,
+   "country": "United States",
+   "title": "Founder",
+   "company": "Contoso Demo",
+   "headline": "Founder"
+  },
+  "expected": {
+   "verdict": "OUT",
+   "priority": null,
+   "status": "needs_review"
+  },
+  "probes": "weak title: abstain without a judge, or a reasoned call with one",
+  "accept": [
+   {
+    "verdict": "OUT",
+    "priority": null,
+    "status": "decided"
+   },
+   {
+    "verdict": "IN",
+    "priority": 1,
+    "status": "decided"
+   }
+  ]
+ }
+]

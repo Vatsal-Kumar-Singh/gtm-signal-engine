@@ -1,0 +1,248 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Targeting profile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["name", "seller", "icp"],
+  "properties": {
+    "name": {"type": "string", "minLength": 1},
+    "seller": {
+      "type": "object",
+      "required": ["company", "offer", "buyer"],
+      "additionalProperties": {"type": "string"}
+    },
+    "icp": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["persona"],
+      "properties": {
+        "min_employees": {"type": ["integer", "null"], "minimum": 0},
+        "max_employees": {"type": ["integer", "null"], "minimum": 1},
+        "countries": {"$ref": "#/definitions/strings"},
+        "industry": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "prime": {"$ref": "#/definitions/strings"},
+            "review": {"$ref": "#/definitions/strings"},
+            "exclude": {"$ref": "#/definitions/strings"}
+          }
+        },
+        "accounts": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "strategic": {"$ref": "#/definitions/accounts"},
+            "deprioritize": {"$ref": "#/definitions/accounts"},
+            "exclude": {"$ref": "#/definitions/accounts"}
+          }
+        },
+        "persona": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["strong_keywords"],
+          "properties": {
+            "strong_keywords": {"allOf": [{"$ref": "#/definitions/strings"}, {"minItems": 1}]},
+            "weak_keywords": {"$ref": "#/definitions/strings"},
+            "exclude_contexts": {"type": "object", "additionalProperties": {"$ref": "#/definitions/strings"}},
+            "never_titles": {"$ref": "#/definitions/strings"},
+            "judge_notes": {"$ref": "#/definitions/strings"}
+          }
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["label", "url", "role"],
+        "properties": {
+          "label": {"type": "string", "minLength": 1},
+          "url": {"type": "string", "pattern": "linkedin\\.com/(company|in)/"},
+          "role": {"enum": ["competitor", "creator", "own"]},
+          "topic": {"type": "string"}
+        }
+      }
+    },
+    "capture": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "lookback_days": {"type": "integer", "minimum": 1},
+        "max_posts_per_source": {"type": "integer", "minimum": 1},
+        "min_comments": {"type": "integer", "minimum": 0},
+        "topic_keywords": {"$ref": "#/definitions/strings"},
+        "max_comments_per_post": {"type": "integer", "minimum": 1},
+        "max_reactions_per_post": {"type": "integer", "minimum": 0},
+        "max_cost_usd": {"type": "number", "exclusiveMinimum": 0}
+      }
+    },
+    "scoring": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "half_life_days": {"type": "number", "exclusiveMinimum": 0},
+        "weights": {"type": "object", "additionalProperties": {"type": "number", "minimum": 0}},
+        "buying_phrases": {"$ref": "#/definitions/strings"},
+        "fit_share": {"type": "number", "minimum": 0, "maximum": 1}
+      }
+    },
+    "routing": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "qualified_at": {"type": "integer", "minimum": 0, "maximum": 100},
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "fit": {"type": "number", "exclusiveMinimum": 0},
+            "intent": {"type": "number", "minimum": 0},
+            "tech": {"type": "number", "minimum": 0},
+            "funding": {"type": "number", "minimum": 0}
+          }
+        },
+        "tech_stack": {"$ref": "#/definitions/strings"},
+        "funding_stages": {"$ref": "#/definitions/strings"},
+        "source_intent": {"type": "object", "additionalProperties": {"type": "number", "minimum": 0, "maximum": 1}},
+        "max_enrichment_tries": {"type": "integer", "minimum": 1},
+        "owners": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name"],
+            "properties": {
+              "name": {"type": "string", "minLength": 1},
+              "hubspot_owner_id": {"type": "string"},
+              "countries": {"$ref": "#/definitions/strings"}
+            }
+          }
+        }
+      }
+    },
+    "linkedin_sequence": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "min_score": {"type": "integer", "minimum": 0, "maximum": 100},
+        "daily_connects": {"type": "integer", "minimum": 0, "maximum": 50},
+        "weekly_connects": {"type": "integer", "minimum": 0, "maximum": 200},
+        "daily_messages": {"type": "integer", "minimum": 0, "maximum": 100},
+        "hours": {"type": "array", "items": {"type": "integer", "minimum": 0, "maximum": 24}, "minItems": 2, "maxItems": 2},
+        "weekdays_only": {"type": "boolean"},
+        "seconds_between": {"type": "integer", "minimum": 0},
+        "approval_valid_days": {"type": "integer", "minimum": 1},
+        "reply_check_max_age_hours": {"type": "integer", "minimum": 1},
+        "give_up_after_days": {"type": "integer", "minimum": 1},
+        "connect_note": {"$ref": "#/definitions/texts"},
+        "messages": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["after_days", "text"],
+            "properties": {"after_days": {"type": "number", "minimum": 0}, "text": {"$ref": "#/definitions/texts"}}
+          }
+        }
+      }
+    },
+    "nurture": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "half_life_days": {"type": "number", "exclusiveMinimum": 0},
+        "points": {"type": "object", "additionalProperties": {"type": "number", "minimum": 0}},
+        "alert_at": {"type": "integer", "minimum": 1, "maximum": 100},
+        "not_now_days": {"type": "integer", "minimum": 1},
+        "out_of_office_days": {"type": "integer", "minimum": 1},
+        "min_days_between": {"type": "number", "minimum": 0},
+        "max_late_days": {"type": "integer", "minimum": 1},
+        "booking_link": {"type": "string"},
+        "email_footer": {"type": "string", "minLength": 1},
+        "hubspot_status_property": {"type": "string"},
+        "journeys": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "form_fill": {"$ref": "#/definitions/journey"},
+            "lead": {"$ref": "#/definitions/journey"},
+            "interested": {"$ref": "#/definitions/journey"},
+            "not_now": {"$ref": "#/definitions/journey"},
+            "meeting_no_show": {"$ref": "#/definitions/journey"},
+            "meeting_booked": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["before_hours", "subject", "text"],
+                "properties": {
+                  "before_hours": {"type": "number", "exclusiveMinimum": 0},
+                  "subject": {"$ref": "#/definitions/texts"},
+                  "text": {"$ref": "#/definitions/texts"}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "phantombuster": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "connect_agent": {"type": "string"},
+        "message_agent": {"type": "string"},
+        "connections_agent": {"type": "string"},
+        "inbox_agent": {"type": "string"},
+        "profile_field": {"type": "string", "minLength": 1},
+        "message_field": {"type": "string", "minLength": 1},
+        "from_me_field": {"type": "string", "minLength": 1},
+        "last_message_field": {"type": "string", "minLength": 1}
+      }
+    },
+    "hubspot": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "custom_properties": {"type": "object", "additionalProperties": {"type": "string", "minLength": 1}},
+        "new_contact_stage": {"type": "object", "additionalProperties": {"type": "string", "minLength": 1}}
+      }
+    }
+  },
+  "definitions": {
+    "journey": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["after_days", "subject", "text"],
+        "properties": {
+          "after_days": {"type": "number", "minimum": 0},
+          "subject": {"$ref": "#/definitions/texts"},
+          "text": {"$ref": "#/definitions/texts"}
+        }
+      }
+    },
+    "texts": {
+      "anyOf": [{"type": "string"}, {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1}]
+    },
+    "strings": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "accounts": {
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {"type": "string", "minLength": 1},
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name"],
+            "properties": {"name": {"type": "string"}, "linkedin": {"type": "string"}}
+          }
+        ]
+      }
+    }
+  }
+}

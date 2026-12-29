@@ -1,0 +1,75 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ICP Decision Object",
+  "description": "One well-formed decision per engager. The pipeline emits exactly one of these per input row and never crashes on a bad row.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["linkedin_url", "rules", "verdict", "priority", "confidence", "status"],
+  "properties": {
+    "linkedin_url": { "type": "string" },
+    "name": { "type": ["string", "null"] },
+    "company": { "type": ["string", "null"] },
+    "title": { "type": ["string", "null"] },
+    "rules": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["size", "geo", "industry", "persona"],
+      "properties": {
+        "size": { "$ref": "#/definitions/gate" },
+        "geo": { "$ref": "#/definitions/gate" },
+        "persona": { "$ref": "#/definitions/gate" },
+        "industry": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["tier", "value", "reason"],
+          "properties": {
+            "tier": { "enum": ["P1", "P2", null] },
+            "value": { "type": ["string", "null"] },
+            "reason": { "type": "string" }
+          }
+        }
+      }
+    },
+    "verdict": { "enum": ["IN", "OUT"] },
+    "priority": { "enum": [1, 2, null] },
+    "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+    "status": { "enum": ["decided", "needs_review"] },
+    "flags": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "confidence_signals": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Raw components behind `confidence` — auditable and re-calibratable."
+    },
+    "sources": {
+      "type": "array",
+      "description": "Provenance for firmographic claims: each claim traced to the source record it was verified against.",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": ["claim", "verified"],
+        "properties": {
+          "claim": { "type": "string" },
+          "value": { "type": ["string", "number", "null"] },
+          "source": { "type": ["string", "null"] },
+          "source_value": { "type": ["string", "number", "null"] },
+          "verified": { "type": "boolean" }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "gate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pass", "value", "reason"],
+      "properties": {
+        "pass": { "type": ["boolean", "null"] },
+        "value": { "type": ["string", "number", "null"] },
+        "reason": { "type": "string" }
+      }
+    }
+  }
+}
